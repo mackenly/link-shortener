@@ -1,6 +1,8 @@
 See docs for Nextra for editing information: [Nextra Docs](https://nextra.site/docs)
 
-Run `pnpm next` for dev. Production build: `pnpm build` (static export to `out/`).
+Pages live in `content/`; the site layout and metadata live in `app/layout.jsx`.
+
+Run `pnpm next` for dev. Production build: `pnpm build` (static export to `out/`, then Pagefind generates the search index in `out/_pagefind/`). Search only works in the production build.
 
 ## Cloudflare Workers (Static Assets)
 
@@ -22,4 +24,6 @@ After the first Worker deploy, attach `linkshortener.dev` on the **link-shortene
 
 Node is pinned via `.nvmrc` (22). Do not set the build command to `npx @cloudflare/next-on-pages@1`.
 
-TypeScript stays on `~5.6.2` because Nextra 3's highlighter (twoslash) is not compatible with TypeScript 7. That pin is independent of the Cloudflare deploy path.
+TypeScript stays on `~5.6.2` because Nextra's highlighter (twoslash) is not compatible with TypeScript 7. That pin is independent of the Cloudflare deploy path.
+
+The `zod` override in `package.json` exists because Nextra 4.6.1's `<Layout>` throws with zod 4.4+ ([shuding/nextra#4989](https://github.com/shuding/nextra/issues/4989)). Remove it once Nextra ships a fix.

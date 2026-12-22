@@ -7,13 +7,11 @@ export default {
 	Sponsor: {
 		title: 'Sponsor Project',
 		href: 'https://github.com/sponsors/mackenly',
-		newWindow: true,
 		type: 'page',
 	},
 	License: {
 		title: 'License',
 		href: 'https://github.com/mackenly/link-shortener/blob/main/LICENSE',
-		newWindow: true,
 		type: 'page',
 	},
 };
